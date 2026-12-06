@@ -1,9 +1,19 @@
 import sys
 from build_data import get_data
-from hw3 import filter_by_state
+from hw3 import filter_by_state, population_total
 
 print(sys.argv)
 
+# input list (personal checklist)
+# bachelors_gt_60.ops
+# ca.ops
+# display_readable.ops - DONE
+# filter_state.ops - DONE
+# high_school_lt_60.ops
+# percent_fields.ops
+# pop_field.ops
+# pop.ops - DONE
+# some_errors.ops
 
 if len(sys.argv) != 2:
     raise ValueError("Amount of arguments should be two!")
@@ -29,4 +39,7 @@ for component in list_operations:
     elif behavior == "filter-state":
         state_filter = component[1]
         loaded_data = filter_by_state(loaded_data, state_filter)
-        print("Filter state == ", state_filter, "("+str(len(loaded_data))+") entries")
+        print("Filter: state == ", state_filter, "("+str(len(loaded_data))+" N entries)")
+
+    elif behavior == "population-total":
+        print("2014 population:", population_total(loaded_data))
