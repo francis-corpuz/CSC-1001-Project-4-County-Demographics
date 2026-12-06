@@ -1,6 +1,6 @@
 import sys
 from build_data import get_data
-from hw3 import filter_by_state, population_total, education_greater_than, education_less_than, population_by_ethnicity, population_below_poverty_level, population_by_education
+from hw3 import filter_by_state, population_total, education_greater_than, education_less_than, population_by_ethnicity, population_below_poverty_level, population_by_education, percent_below_poverty_level, percent_by_education, percent_by_ethnicity
 
 print(sys.argv)
 
@@ -73,3 +73,18 @@ for component in list_operations:
         elif left == "Income" and right == "Persons Below Poverty Level":
             total = population_below_poverty_level(loaded_data)
         print("2014", specific_two, "population:", total, "\n")
+
+    elif behavior == "percent":
+        specific_three = component[1]
+        list_specific_three = specific_three.split(".")
+        left = list_specific_three[0]
+        right = list_specific_three[1]
+
+        if left == "Ethnicities":
+            total = percent_by_ethnicity(loaded_data, right)
+        elif left == "Education":
+            total = percent_by_education(loaded_data, right)
+        elif left == "Income" and right == "Persons Below Poverty Level":
+            total = percent_below_poverty_level(loaded_data)
+
+        print("2014", specific_three, "percentage:", total, "\n")

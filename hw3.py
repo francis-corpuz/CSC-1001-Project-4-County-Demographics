@@ -53,27 +53,31 @@ def population_below_poverty_level(counties: list) -> float:
 # function 6: takes in list of county objects and returns overall 2014 percentage corresponding to specified education key
 def percent_by_education(counties: list, key: str) -> float:
     percentage_total = 0
-    for county in counties:
-        percentage_total += (100 * (population_by_education(counties, key)) / county.population["2014 Population"])
-    return percentage_total
+    if population_total(counties) == 0:
+        return 0.0
+    
+    return (population_by_education(counties, key)) / population_total(counties) * 100
+    
 
 #===============================================================================================================
 
 # function 7 in list of county objects and returns overall 2014 percentage corresponding to specified ethnicity key
 def percent_by_ethnicity(counties: list, key: str) -> float:
     percentage_total = 0
-    for county in counties:
-        percentage_total += (100 * (population_by_ethnicity(counties, key)) / county.population["2014 Population"])
-    return percentage_total
+    if population_total(counties) == 0:
+            return 0.0
+
+    return (population_by_ethnicity(counties, key)) / population_total(counties) * 100
 
 #===============================================================================================================
 
 # function 8: takes in list of county objects and return overall 2014 percentage depending on poverty level key
 def percent_below_poverty_level(counties: list) -> float:
     percentage_total = 0
-    for county in counties:
-        percentage_total += (100 * (population_below_poverty_level(counties)) / county.population["2014 Population"])
-    return percentage_total
+    if population_total(counties) == 0:
+            return 0.0
+
+    return (population_below_poverty_level(counties)) / population_total(counties) * 100
 
 #===============================================================================================================
 
