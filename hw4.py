@@ -1,6 +1,6 @@
 import sys
 from build_data import get_data
-from hw3 import filter_by_state, population_total
+from hw3 import filter_by_state, population_total, education_greater_than
 
 print(sys.argv)
 
@@ -43,3 +43,15 @@ for component in list_operations:
 
     elif behavior == "population-total":
         print("2014 population:", population_total(loaded_data))
+
+    elif behavior == "filter-gt":
+        specific = component[1]
+        value = float(component[2])
+        specific_education = specific.split(".")
+        if specific_education[0] == "Education":
+            loaded_data = education_greater_than(loaded_data, specific_education[1], value)
+        print("Filter:", specific, "gt", value, "(", str(len(loaded_data)), "entries)\n")
+
+    # elif behavior == "population":
+
+    # elif behavior == "filter-lt":
