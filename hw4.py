@@ -14,6 +14,16 @@ print(sys.argv)
 # pop_field.ops - DONE
 # pop.ops - DONE
 # some_errors.ops - DONE
+
+
+def parse_input(operation: str):
+    splitted = operation.strip().strip(":")
+    new = []
+    for split_operation in splitted:
+        new.append(split_operation.strip())
+    return new
+
+
 def main() -> None:
     if len(sys.argv) != 2:
         raise ValueError("Amount of arguments should be two!")
