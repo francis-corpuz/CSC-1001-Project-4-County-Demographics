@@ -17,7 +17,7 @@ print(sys.argv)
 
 
 def parse_input(operation: str):
-    splitted = operation.strip().strip(":")
+    splitted = operation.strip().split(":")
     new = []
     for split_operation in splitted:
         new.append(split_operation.strip())
